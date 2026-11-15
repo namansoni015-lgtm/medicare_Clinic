@@ -1,0 +1,106 @@
+# Implementation Plan - Direct Video Call System for Medical Clinic
+
+This plan details the addition of an instant, real-time video calling feature connecting patients directly to doctors. It includes:
+1. A **Patient Portal UI** to call doctors.
+2. A **Doctor Panel popup alert** with sound, using AJAX polling for real-time responsiveness.
+3. A **Mobile SMS Alert system** using Twilio (with a visual simulation console for local testing).
+4. An **Interactive Video Call Room** built using the free, high-performance Jitsi Meet WebRTC API.
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> - **SMS API**: We are implementing Twilio for sending SMS alerts to the doctor's phone number. For local testing without Twilio credentials, we will provide a **Simulated SMS Debug Console** overlay on the patient screen and log SMS text/links to a project file (`sms_logs.txt`) so you can test the doctor's mobile response easily.
+> - **WebRTC Core**: We are using the **Jitsi Meet External API**, which is a free, secure, and reliable WebRTC service that works out-of-the-box on both desktop and mobile browsers, requiring no custom TURN/STUN signaling backend.
+
+---
+
+## Proposed Changes
+
+### Database Config & Migration
+
+#### [MODIFY] [database.php](file:///f:/wamp64/www/medical-clinic/config/database.php)
+- Add auto-migration check to automatically create the `video_calls` table in the database if it doesn't exist. This ensures zero manual SQL setup.
+- The table schema:
+  - `id` (int, AI, PK)
+  - `doctor_id` (int)
+  - `patient_name` (varchar)
+  - `patient_phone` (varchar)
+  - `room_name` (varchar)
+  - `status` (enum: 'ringing', 'accepted', 'rejected', 'ended')
+  - `created_at` (timestamp)
+  - `updated_at` (timestamp)
+
+#### [NEW] [sms_config.php](file:///f:/wamp64/www/medical-clinic/config/sms_config.php)
+- Configuration file for Twilio SMS API keys (`TWILIO_SID`, `TWILIO_TOKEN`, `TWILIO_FROM`).
+- Toggle for `SIMULATION_MODE` (default: `true`) to allow instant local testing without Twilio credentials.
+
+---
+
+### Patient Initiating Calls
+
+#### [MODIFY] [doctor-profile.php](file:///f:/wamp64/www/medical-clinic/doctor-profile.php)
+- Add a stylized **Direct Video Call** button in the doctor information card (using a vibrant green pulse effect to attract interaction).
+
+#### [NEW] [initiate-call.php](file:///f:/wamp64/www/medical-clinic/initiate-call.php)
+- Step 1: Form to input Patient Name and Phone (to present to the doctor).
+- Step 2: "Ringing" dashboard showing connection status, ringing animation, and audio sound loop.
+- Periodically checks call status via `call-status-check.php`.
+- Renders a **Simulated SMS Box** at the bottom (when in simulation mode) showing the SMS text that was sent to the doctor, containing the mobile-direct join link so you can test it on your phone or in another tab.
+
+#### [NEW] [call-status-check.php](file:///f:/wamp64/www/medical-clinic/call-status-check.php)
+- Endpoint for AJAX requests returning JSON status (`ringing`, `accepted`, `rejected`, `ended`) of the current call session.
+
+---
+
+### Doctor Panel Alerts & Mobile Links
+
+#### [MODIFY] [dashboard.php](file:///f:/wamp64/www/medical-clinic/doctor/dashboard.php)
+- Embed an active JavaScript polling mechanism fetching `check-incoming-calls.php` every 2.5 seconds.
+- Inject a beautiful CSS/HTML overlay for incoming calls, showing:
+  - Patient Name & Phone.
+  - Ringing audio alert.
+  - "Accept Call" and "Decline Call" buttons.
+  - Automatically handles fading out if patient hangs up.
+
+#### [NEW] [check-incoming-calls.php](file:///f:/wamp64/www/medical-clinic/doctor/check-incoming-calls.php)
+- Backend endpoint that queries `video_calls` for incoming calls matching the logged-in doctor's ID with `status = 'ringing'`.
+
+#### [NEW] [update-call-status.php](file:///f:/wamp64/www/medical-clinic/doctor/update-call-status.php)
+- Updates a call session status to `accepted`, `rejected`, or `ended`.
+
+#### [NEW] [handle-sms-call.php](file:///f:/wamp64/www/medical-clinic/doctor/handle-sms-call.php)
+- Secure mobile landing page for SMS links. Authenticates the call request, logs the doctor in (using the ID associated with the call), marks the call as `accepted`, and redirects to the video room.
+
+---
+
+### Video Room Interface
+
+#### [NEW] [video-room.php](file:///f:/wamp64/www/medical-clinic/video-room.php)
+- Premium, distraction-free video call layout.
+- Embeds the **Jitsi Meet API Frame**.
+- Registers event listeners for conference end/hangup to gracefully set the database call record status to `ended` and redirect back to dashboard or home.
+
+---
+
+### SMS Delivery Service
+
+#### [NEW] [sms-helper.php](file:///f:/wamp64/www/medical-clinic/includes/sms-helper.php)
+- Helper class to handle sending SMS notifications to doctors.
+- Supports both standard Twilio Client library (curl fallback) and simulation logs (`sms_logs.txt`).
+
+---
+
+## Verification Plan
+
+### Automated/Code Verification
+- Validate PHP files syntax using lint command checks.
+- Test endpoint responses (`call-status-check.php`, `check-incoming-calls.php`) to confirm correct JSON formats.
+
+### Manual Verification
+1. **Initiate Call**: Open a doctor's profile in a browser, click the "Direct Video Call" button, enter patient details, and watch the ringing state.
+2. **Dashboard Popup**: In another tab (logged in as the target doctor), confirm the ringing pop-up alert appears with sound.
+3. **SMS Notification Link**: Click the link in the simulation box or SMS text, and verify that the doctor is correctly connected.
+4. **Video Call Testing**: Connect the video room and test camera/audio feeds on both sides.
+5. **Call Termination**: Click hang up on either side and verify that both screens update and disconnect.

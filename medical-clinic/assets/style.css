@@ -1,0 +1,353 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f5f9ff;
+    color: #333;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.7)),
+                url('https://images.unsplash.com/photo-1588776814546-ec7e7d3b64e5');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 5px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: #fff;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #e6e6e6;
+}
+
+.btn-secondary {
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #fff;
+    color: #007bff;
+}
+
+/* SERVICES */
+.services {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.services-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.service-card {
+    background: #fff;
+    padding: 35px 30px;
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,123,255,0.03);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,123,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #007bff;
+    opacity: 0.8;
+}
+
+.service-card.primary::after { background: #007bff; }
+.service-card.secondary::after { background: #0dcaf0; }
+.service-card.tertiary::after { background: #6f42c1; }
+
+.service-card.primary .service-icon { color: #007bff; }
+.service-card.secondary .service-icon { color: #0dcaf0; }
+.service-card.tertiary .service-icon { color: #6f42c1; }
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,123,255,0.1);
+}
+
+.service-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1);
+}
+
+/* ABOUT */
+.about {
+    background: #007bff;
+    color: #fff;
+    padding: 80px 0;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .services-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .stats {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+
+
+
+
+/* Smooth font */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER IMPROVEMENT */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+/* NAV AUTO ALIGN */
+header nav.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO STYLE */
+.logo {
+    font-weight: 700;
+    font-size: 24px;
+    color: #007bff;
+    letter-spacing: 0.5px;
+}
+
+/* NAV LINKS AUTO HORIZONTAL */
+.nav-links {
+    display: flex !important;
+    gap: 30px;
+    align-items: center;
+}
+
+/* LINKS STYLE */
+.nav-links a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links a:hover {
+    color: #007bff;
+    transform: translateY(-2px);
+}
+
+/* BUTTON ENHANCE */
+.appointment-btn {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: white;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+.appointment-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+}
+
+/* AUTO SPACING FIX */
+nav.container > * {
+    flex-shrink: 0;
+}
+
+/* MOBILE AUTO FIX */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav.container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* DOCTOR SECTION */
+.doctor-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* DOCTOR CARD */
+.doctor-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* HOVER EFFECT 🔥 */
+.doctor-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.doctor-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #007bff;
+    margin-bottom: 15px;
+}
+
+/* NAME */
+.doctor-card h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* SPECIALTY */
+.doctor-card .specialty {
+    color: #ff4d4d;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* EXPERIENCE */
+.doctor-card p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* BUTTON */
+.doctor-card .btn {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* BUTTON HOVER */
+.doctor-card .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+}
+
+.doctor-card:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
